@@ -1,0 +1,17 @@
+# 每次 push 到 main（或手動執行）就觸發 Cloudflare Pages Deploy Hook。
+# 需要喺 repo 設定 Secret：CF_DEPLOY_HOOK = zimufix 項目嘅 Deploy Hook 網址。
+name: Deploy to Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages deploy hook
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "CF_DEPLOY_HOOK secret is not set"; exit 1; fi
+          curl -fsS -X POST "$HOOK"
