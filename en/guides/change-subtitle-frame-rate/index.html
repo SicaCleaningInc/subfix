@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtitles Drifting Out of Sync? How to Change Subtitle Frame Rate (23.976, 24, 25 fps) | ZimuFix</title>
+<meta name="description" content="Subtitles in sync at the start but later and later by the end? That is a frame-rate mismatch. Work out 23.976, 24 or 25 fps, see the conversion ratios and fix the file in one step.">
+<link rel="canonical" href="https://zimufix.com/en/guides/change-subtitle-frame-rate/">
+<link rel="alternate" hreflang="zh-Hant" href="https://zimufix.com/guides/subtitle-frame-rate-conversion/">
+<link rel="alternate" hreflang="en" href="https://zimufix.com/en/guides/change-subtitle-frame-rate/">
+<link rel="alternate" hreflang="x-default" href="https://zimufix.com/guides/subtitle-frame-rate-conversion/">
+<meta property="og:title" content="Subtitles drifting out of sync? How to change the subtitle frame rate">
+<meta property="og:description" content="Subtitles in sync at the start but later and later by the end? That is a frame-rate mismatch. Work out 23.976, 24 or 25 fps, see the conversion ratios and fix the file in one step.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zimufix.com/en/guides/change-subtitle-frame-rate/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:image" content="https://zimufix.com/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=29">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Subtitles drifting out of sync? How to change the subtitle frame rate", "description": "Subtitles in sync at the start but later and later by the end? That is a frame-rate mismatch. Work out 23.976, 24 or 25 fps, see the conversion ratios and fix the file in one step.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en", "mainEntityOfPage": "https://zimufix.com/en/guides/change-subtitle-frame-rate/", "author": {"@type": "Organization", "name": "ZimuFix"}, "publisher": {"@type": "Organization", "name": "ZimuFix"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does changing the frame rate change the text?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only the start and end time of each line is scaled; the text, styling and lines stay the same."}}, {"@type": "Question", "name": "What if I do not know the subtitle's frame rate?", "acceptedAnswer": {"@type": "Answer", "text": "Work out the ratio from one line near the start and one near the end, then compare it with the table. A ratio very close to 1 that still drifts is probably 23.976 vs 24."}}, {"@type": "Question", "name": "Still a little late after converting?", "acceptedAnswer": {"@type": "Answer", "text": "Frame-rate conversion only fixes the growing gap. Shift the file afterwards to remove any fixed offset that is left."}}, {"@type": "Question", "name": "Can I convert a whole season at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose several files in Subtitle Time Shift and they all get the same setting."}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8731061578516772" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/en/">Zimu<span>Fix</span> Subtitle Tools</a>
+    <nav class="nav"><a href="/en/">All tools</a><a href="/en/guides/">Guides</a><a href="/en/about/">About</a><a href="/" hreflang="zh-Hant" lang="zh-Hant">中文</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="content guide g2">
+    <p class="crumbs"><a href="/en/">Home</a> › <a href="/en/guides/">Guides</a></p>
+    <section class="hero"><h1>Subtitles drifting out of sync? How to change the subtitle frame rate</h1><p class="meta">Updated: 2026-12-07</p></section>
+    <p class="lead">Subtitles line up at the start but drift earlier or later as the film goes on, and shifting the whole file does not help? That is rarely a simple offset. It is usually a frame-rate mismatch between the subtitle and your video. Find both frame rates, scale the whole file, and it lines up from start to finish.</p>
+    <div class="cta"><div><strong>Quick fix:</strong> Subtitle Time Shift has the common frame-rate conversions built in, with a before-and-after preview.</div><a class="btn btn-primary" href="/en/subtitle-time-shift/">Open Subtitle Time Shift</a></div>
+    <!-- Ad slot 1 -->
+    <div class="ad-slot" id="ad-1"></div>
+
+<nav class="g-jump" aria-label="On this page"><p class="g-jump-label">On this page</p><div class="g-jump-grid"><a class="g-jump-card" href="#s1"><span class="g-jump-title"><span class="g-badge sm">A</span>First: an offset or a frame-rate mismatch?</span></a><a class="g-jump-card" href="#s2"><span class="g-jump-title"><span class="g-badge sm">B</span>Common frame rates and ratios</span></a><a class="g-jump-card" href="#s3"><span class="g-jump-title"><span class="g-badge sm">C</span>How to find the frame rates</span></a><a class="g-jump-card" href="#s4"><span class="g-jump-title"><span class="g-badge sm">D</span>Convert it with Subtitle Time Shift</span></a><a class="g-jump-card" href="#s5"><span class="g-jump-title"><span class="g-badge sm">E</span>Convert it with Subtitle Edit</span></a></div></nav>
+<section class="g-card" id="s1">
+<div class="g-head"><span class="g-badge">A</span><h2>First: an offset or a frame-rate mismatch?</h2></div>
+<div class="g-body"><p>Check two lines while you watch: one near the start and one near the end. Note how far the subtitle is from the speech each time.</p><table><tr><th>What you see</th><th>Cause</th><th>Fix</th></tr><tr><td>The same gap both times, e.g. 2 s late</td><td>A different intro length: a fixed offset</td><td>Shift the whole file, see <a href="/en/guides/subtitles-out-of-sync/">subtitles out of sync</a></td></tr><tr><td>No gap at the start, tens of seconds or minutes by the end</td><td>A frame-rate mismatch: the gap grows over time</td><td>Convert the frame rate (this guide)</td></tr><tr><td>Suddenly off at one point, then the same gap after it</td><td>A different cut (scenes or ad breaks removed)</td><td>Fix it in sections, or find subtitles for this release</td></tr></table><figure class="g-fig"><img src="/assets/img/guides/sync-drift-en.webp" width="1350" height="840" alt="A fixed gap (solid line) needs a shift; a growing gap (dashed line) usually means a different frame rate." loading="lazy" decoding="async"><figcaption>A fixed gap (solid line) needs a shift; a growing gap (dashed line) usually means a different frame rate.</figcaption></figure></div>
+</section>
+<section class="g-card" id="s2">
+<div class="g-head"><span class="g-badge">B</span><h2>Common frame rates and ratios</h2></div>
+<div class="g-body"><p>Subtitle files (SRT, ASS, VTT) store times, not frames. A 25 fps release of a film is usually the 23.976 fps picture played about 4% faster, so the whole film is a few minutes shorter and every timestamp shrinks in proportion.</p><table><tr><th>Subtitle made for</th><th>Your video</th><th>Time ratio</th><th>Gap at the end of a 90-minute film</th></tr><tr><td>23.976 fps</td><td>25 fps</td><td>× 0.95904 (shorter)</td><td>about 3 min 41 s</td></tr><tr><td>25 fps</td><td>23.976 fps</td><td>× 1.04271 (longer)</td><td>about 3 min 51 s</td></tr><tr><td>24 fps</td><td>25 fps</td><td>× 0.96</td><td>about 3 min 36 s</td></tr><tr><td>25 fps</td><td>24 fps</td><td>× 1.04167</td><td>about 3 min 45 s</td></tr><tr><td>23.976 fps</td><td>24 fps</td><td>× 0.999</td><td>about 5 s</td></tr></table><p>Formula: <strong>new time = old time × subtitle frame rate ÷ video frame rate</strong>. 23.976 and 24 differ by only 0.1%: barely noticeable in a short clip, but a few seconds by the end of a film.</p><p><strong>What about 29.97 fps?</strong> When a film is converted to NTSC disc or broadcast, it is usually taken from 23.976 to 29.97 fps with 3:2 pulldown, which keeps the running time. So 23.976 and 29.97 usually need no conversion.</p></div>
+</section>
+<section class="g-card" id="s3">
+<div class="g-head"><span class="g-badge">C</span><h2>How to find the frame rates</h2></div>
+<div class="g-body"><ul><li><strong>Video:</strong> in VLC, open Tools → Codec Information while playing; the Frame rate line shows it. Tools such as MediaInfo show it too.</li><li><strong>Subtitle:</strong> an SRT file does not store a frame rate. Go by its source (for example a note saying BluRay or PAL), or work it out as below.</li></ul><p><strong>Work out the ratio from two lines:</strong> pick one line near the start and one near the end. Note when each is actually spoken in the video, and its time in the subtitle file.</p><p>Ratio = (video time 2 − video time 1) ÷ (subtitle time 2 − subtitle time 1)</p><p>About 0.959 means 23.976 → 25; about 1.043 means 25 → 23.976; about 0.96 or 1.042 means between 24 and 25.</p></div>
+</section>
+<section class="g-card" id="s4">
+<div class="g-head"><span class="g-badge">D</span><h2>Convert it with Subtitle Time Shift</h2></div>
+<div class="g-body"><ol><li>Open <a href="/en/subtitle-time-shift/">Subtitle Time Shift</a> and pick the matching pair under Frame rate, for example "Subtitle 23.976 fps → video 25 fps".</li><li>Choose your subtitle file; the times before and after appear right away.</li><li>If a fixed gap is left at the start, fine-tune it with the shift on the left.</li><li>Download it and check a line near the end of the video.</li></ol><figure class="g-fig"><img src="/assets/img/guides/tool-fps-en.webp" width="1248" height="1359" alt="With &quot;Subtitle 23.976 fps → video 25 fps&quot;, every time is scaled by 0.95904: 00:00:04,000 becomes 00:00:03,836." loading="lazy" decoding="async"><figcaption>With "Subtitle 23.976 fps → video 25 fps", every time is scaled by 0.95904: 00:00:04,000 becomes 00:00:03,836.</figcaption></figure></div>
+</section>
+<section class="g-card" id="s5">
+<div class="g-head"><span class="g-badge">E</span><h2>Convert it with Subtitle Edit</h2></div>
+<div class="g-body"><p>If you have Subtitle Edit installed, open the subtitle and choose Synchronization → Change frame rate, set the original and target frame rates, then save.</p><p>Subtitle Edit can also work out the ratio for you with visual sync: line up one line near the start and one near the end. Handy when the frame rates are not standard ones.</p></div>
+</section>
+<section class="g-card" id="faq">
+<div class="g-head"><span class="g-badge">?</span><h2>FAQ</h2></div>
+<div class="g-body"><details><summary>Does changing the frame rate change the text?</summary><p>No. Only the start and end time of each line is scaled; the text, styling and lines stay the same.</p></details><details><summary>What if I do not know the subtitle's frame rate?</summary><p>Work out the ratio from one line near the start and one near the end, then compare it with the table. A ratio very close to 1 that still drifts is probably 23.976 vs 24.</p></details><details><summary>Still a little late after converting?</summary><p>Frame-rate conversion only fixes the growing gap. Shift the file afterwards to remove any fixed offset that is left.</p></details><details><summary>Can I convert a whole season at once?</summary><p>Yes. Choose several files in Subtitle Time Shift and they all get the same setting.</p></details></div>
+</section>
+    <div class="ad-slot" id="ad-2"></div>
+    <div class="cta"><div><strong>Quick fix:</strong> Subtitle Time Shift has the common frame-rate conversions built in, with a before-and-after preview.</div><a class="btn btn-primary" href="/en/subtitle-time-shift/">Open Subtitle Time Shift</a></div>
+    <h2>More guides</h2>
+    <div class="g-pills"><a class="g-pill" href="/en/guides/subtitles-out-of-sync/">Subtitles out of sync: causes and fixes</a><a class="g-pill" href="/en/guides/subtitle-delay-hotkeys/">Subtitle delay hotkeys for every player</a></div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="/en/">Home</a><a href="/en/guides/">Guides</a><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a href="/en/advertise/">Advertise</a><a href="/" lang="zh-Hant">中文版</a>
+    <p>© ZimuFix. All files are processed in your browser.</p>
+  </div>
+</footer>
+</body>
+</html>

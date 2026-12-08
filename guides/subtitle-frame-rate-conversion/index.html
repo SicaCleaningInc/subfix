@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字幕越來越不同步？23.976、24、25 fps 字幕幀率轉換教學｜ZimuFix</title>
+<meta name="description" content="字幕開頭對得上，後面越來越早或越來越遲？通常是字幕與影片的幀率不同。教你判斷 23.976、24、25 fps，計算比例並一鍵轉換，附對照表。">
+<link rel="canonical" href="https://zimufix.com/guides/subtitle-frame-rate-conversion/">
+<link rel="alternate" hreflang="zh-Hant" href="https://zimufix.com/guides/subtitle-frame-rate-conversion/">
+<link rel="alternate" hreflang="en" href="https://zimufix.com/en/guides/change-subtitle-frame-rate/">
+<link rel="alternate" hreflang="x-default" href="https://zimufix.com/guides/subtitle-frame-rate-conversion/">
+<meta property="og:title" content="字幕越來越不同步？教你轉換字幕幀率">
+<meta property="og:description" content="字幕開頭對得上，後面越來越早或越來越遲？通常是字幕與影片的幀率不同。教你判斷 23.976、24、25 fps，計算比例並一鍵轉換，附對照表。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zimufix.com/guides/subtitle-frame-rate-conversion/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:image" content="https://zimufix.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=29">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "字幕越來越不同步？教你轉換字幕幀率", "description": "字幕開頭對得上，後面越來越早或越來越遲？通常是字幕與影片的幀率不同。教你判斷 23.976、24、25 fps，計算比例並一鍵轉換，附對照表。", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "zh-Hant", "mainEntityOfPage": "https://zimufix.com/guides/subtitle-frame-rate-conversion/", "author": {"@type": "Organization", "name": "ZimuFix"}, "publisher": {"@type": "Organization", "name": "ZimuFix"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "轉換幀率會影響字幕內容嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。只會按比例改變每一句的開始及結束時間，文字、樣式及行數保持不變。"}}, {"@type": "Question", "name": "不知道字幕原本是甚麼幀率怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "用片頭及片尾兩句對白計算比例，再對照上表。比例接近 1 而差距仍在增加，可能是 23.976 與 24 之間的分別。"}}, {"@type": "Question", "name": "轉換後整體仍慢了一點？", "acceptedAnswer": {"@type": "Answer", "text": "幀率轉換只處理越來越大的差距。轉換後再用整體調整，加減剩下的固定秒數即可。"}}, {"@type": "Question", "name": "可以一次轉換整季字幕嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。在字幕時間軸調整一次選擇多個檔案，所有檔案會套用同一個設定。"}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8731061578516772" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">Zimu<span>Fix</span> 字幕工具</a>
+    <nav class="nav"><a href="/">所有工具</a><a href="/guides/">教學</a><a href="/about/">關於</a><a href="/en/" hreflang="en" lang="en">EN</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="content guide g2">
+    <p class="crumbs"><a href="/">首頁</a> › <a href="/guides/">教學</a></p>
+    <section class="hero"><h1>字幕越來越不同步？教你轉換字幕幀率</h1><p class="meta">更新日期：2026-12-07</p></section>
+    <p class="lead">字幕開頭對得上，播到後段卻越來越早或越來越遲，整體提前或延後都無法解決？這通常不是時間差，而是字幕與影片的幀率不同。只要找出兩者的幀率，把整份字幕按比例縮放，就能由頭到尾對齊。</p>
+    <div class="cta"><div><strong>想直接解決？</strong> 字幕時間軸調整內置常用幀率轉換，選好後即時預覽前後時間。</div><a class="btn btn-primary" href="/subtitle-time-shift/">使用字幕時間軸調整</a></div>
+    <!-- 廣告位 1（AdSense 批核後啟用） -->
+    <div class="ad-slot" id="ad-1"></div>
+
+<nav class="g-jump" aria-label="本頁內容"><p class="g-jump-label">本頁內容</p><div class="g-jump-grid"><a class="g-jump-card" href="#s1"><span class="g-jump-title"><span class="g-badge sm">A</span>先判斷：時間差還是幀率不同</span></a><a class="g-jump-card" href="#s2"><span class="g-jump-title"><span class="g-badge sm">B</span>常見幀率及轉換比例</span></a><a class="g-jump-card" href="#s3"><span class="g-jump-title"><span class="g-badge sm">C</span>怎樣知道影片和字幕的幀率</span></a><a class="g-jump-card" href="#s4"><span class="g-jump-title"><span class="g-badge sm">D</span>用字幕時間軸調整一鍵轉換</span></a><a class="g-jump-card" href="#s5"><span class="g-jump-title"><span class="g-badge sm">E</span>用 Subtitle Edit 轉換</span></a></div></nav>
+<section class="g-card" id="s1">
+<div class="g-head"><span class="g-badge">A</span><h2>先判斷：時間差還是幀率不同</h2></div>
+<div class="g-body"><p>播放時記下兩個位置：片頭附近一句對白，以及片尾附近一句對白，比較字幕與聲音相差多少。</p><table><tr><th>情況</th><th>原因</th><th>做法</th></tr><tr><td>兩個位置都差同樣秒數，例如都慢 2 秒</td><td>片頭長度不同，屬固定時間差</td><td>整體提前或延後，見<a href="/guides/subtitle-out-of-sync/">字幕不同步教學</a></td></tr><tr><td>片頭差 0 秒，片尾差幾十秒甚至幾分鐘</td><td>幀率不同，差距隨時間增加</td><td>本文的幀率轉換</td></tr><tr><td>中途某一點突然跳開，之後一直差同樣秒數</td><td>影片剪接不同（例如刪了片段或廣告）</td><td>分段調整，或改找配合這個影片版本的字幕</td></tr></table><figure class="g-fig"><img src="/assets/img/guides/sync-drift-zh.webp" width="1350" height="840" alt="固定差距（實線）用整體調整；差距越來越大（虛線）通常是幀率不同。" loading="lazy" decoding="async"><figcaption>固定差距（實線）用整體調整；差距越來越大（虛線）通常是幀率不同。</figcaption></figure></div>
+</section>
+<section class="g-card" id="s2">
+<div class="g-head"><span class="g-badge">B</span><h2>常見幀率及轉換比例</h2></div>
+<div class="g-body"><p>字幕檔（SRT、ASS、VTT）記錄的是時間，不是幀數。同一部電影的 25 fps 版本通常是把 23.976 fps 的畫面播快約 4%，所以整部片會短幾分鐘，時間軸全部按比例縮短。</p><table><tr><th>字幕原本配合</th><th>你的影片</th><th>時間比例</th><th>90 分鐘電影片尾大約相差</th></tr><tr><td>23.976 fps</td><td>25 fps</td><td>× 0.95904（縮短）</td><td>約 3 分 41 秒</td></tr><tr><td>25 fps</td><td>23.976 fps</td><td>× 1.04271（拉長）</td><td>約 3 分 51 秒</td></tr><tr><td>24 fps</td><td>25 fps</td><td>× 0.96</td><td>約 3 分 36 秒</td></tr><tr><td>25 fps</td><td>24 fps</td><td>× 1.04167</td><td>約 3 分 45 秒</td></tr><tr><td>23.976 fps</td><td>24 fps</td><td>× 0.999</td><td>約 5 秒</td></tr></table><p>公式：<strong>新時間 = 原時間 × 字幕原本幀率 ÷ 影片幀率</strong>。23.976 與 24 只差 0.1%，短片幾乎察覺不到，但長片的片尾會差幾秒。</p><p><strong>29.97 fps 怎樣處理？</strong>電影轉成 NTSC 光碟或電視訊號時，多數以 3:2 下拉方式由 23.976 fps 變成 29.97 fps，片長不變，所以 23.976 與 29.97 之間通常不需要轉換。</p></div>
+</section>
+<section class="g-card" id="s3">
+<div class="g-head"><span class="g-badge">C</span><h2>怎樣知道影片和字幕的幀率</h2></div>
+<div class="g-body"><ul><li><strong>影片：</strong>在 VLC 播放時開啟「工具」→「編解碼器資訊」，「幀率」一欄就是影片幀率。MediaInfo 等工具亦可以查看。</li><li><strong>字幕：</strong>SRT 檔本身沒有記錄幀率。可以從字幕來源判斷（例如註明配合 BluRay 或 PAL 版本），或用下面的方法計算。</li></ul><p><strong>用兩句對白計算比例：</strong>在片頭及片尾各找一句對白，記下它們在影片中真正出現的時間，以及字幕檔內的時間。</p><p>比例 =（影片時間 2 − 影片時間 1）÷（字幕時間 2 − 字幕時間 1）</p><p>結果接近 0.959，就是 23.976 → 25；接近 1.043，就是 25 → 23.976；接近 0.96 或 1.042，就是 24 與 25 之間。</p></div>
+</section>
+<section class="g-card" id="s4">
+<div class="g-head"><span class="g-badge">D</span><h2>用字幕時間軸調整一鍵轉換</h2></div>
+<div class="g-body"><ol><li>打開<a href="/subtitle-time-shift/">字幕時間軸調整</a>，在右邊「幀率轉換」選擇對應的組合，例如「字幕 23.976 fps → 影片 25 fps」。</li><li>選擇字幕檔案，下方會即時顯示調整前後的時間。</li><li>如果轉換後開頭仍有固定差距，再用左邊的「整體調整」微調。</li><li>下載後用影片片尾附近的對白檢查一次。</li></ol><figure class="g-fig"><img src="/assets/img/guides/tool-fps-zh.webp" width="1248" height="1359" alt="選擇「字幕 23.976 fps → 影片 25 fps」後，所有時間按 0.95904 縮短，例如 00:00:04,000 變成 00:00:03,836。" loading="lazy" decoding="async"><figcaption>選擇「字幕 23.976 fps → 影片 25 fps」後，所有時間按 0.95904 縮短，例如 00:00:04,000 變成 00:00:03,836。</figcaption></figure></div>
+</section>
+<section class="g-card" id="s5">
+<div class="g-head"><span class="g-badge">E</span><h2>用 Subtitle Edit 轉換</h2></div>
+<div class="g-body"><p>電腦上已安裝 Subtitle Edit 的話，可以開啟字幕後選「同步」→「更改幀率」（Synchronization → Change frame rate），分別選擇原本及目標幀率，再儲存。</p><p>Subtitle Edit 亦可以用「視覺同步」對準片頭及片尾兩句對白，自動計算比例，適合幀率不是常見數字的情況。</p></div>
+</section>
+<section class="g-card" id="faq">
+<div class="g-head"><span class="g-badge">?</span><h2>常見問題</h2></div>
+<div class="g-body"><details><summary>轉換幀率會影響字幕內容嗎？</summary><p>不會。只會按比例改變每一句的開始及結束時間，文字、樣式及行數保持不變。</p></details><details><summary>不知道字幕原本是甚麼幀率怎麼辦？</summary><p>用片頭及片尾兩句對白計算比例，再對照上表。比例接近 1 而差距仍在增加，可能是 23.976 與 24 之間的分別。</p></details><details><summary>轉換後整體仍慢了一點？</summary><p>幀率轉換只處理越來越大的差距。轉換後再用整體調整，加減剩下的固定秒數即可。</p></details><details><summary>可以一次轉換整季字幕嗎？</summary><p>可以。在字幕時間軸調整一次選擇多個檔案，所有檔案會套用同一個設定。</p></details></div>
+</section>
+    <div class="ad-slot" id="ad-2"></div>
+    <div class="cta"><div><strong>想直接解決？</strong> 字幕時間軸調整內置常用幀率轉換，選好後即時預覽前後時間。</div><a class="btn btn-primary" href="/subtitle-time-shift/">使用字幕時間軸調整</a></div>
+    <h2>延伸閱讀</h2>
+    <div class="g-pills"><a class="g-pill" href="/guides/subtitle-out-of-sync/">字幕不同步的原因及解決方法</a><a class="g-pill" href="/guides/subtitle-delay-shortcuts/">各播放器字幕延遲快捷鍵</a></div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="/">首頁</a><a href="/guides/">教學</a><a href="/about/">關於</a><a href="/privacy/">私隱政策</a><a href="/advertise/">廣告合作</a>
+    <p>© ZimuFix 字幕工具。所有檔案均在瀏覽器內處理。</p>
+  </div>
+</footer>
+</body>
+</html>
