@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtitle Edit 教學：調時間、OCR（SUP、IDX 轉 SRT）、轉格式入門｜ZimuFix</title>
+<meta name="description" content="免費字幕軟件 Subtitle Edit 入門：下載哪個版本、整體調時間、幀率轉換、SUP／IDX 圖形字幕 OCR 轉 SRT、ASS 轉 SRT、批量轉換及修正常見錯誤，附中文字幕疑難排解表。">
+<link rel="canonical" href="https://zimufix.com/guides/subtitle-edit-beginner/">
+<link rel="alternate" hreflang="zh-Hant" href="https://zimufix.com/guides/subtitle-edit-beginner/">
+<link rel="alternate" hreflang="en" href="https://zimufix.com/en/guides/subtitle-edit-beginners-guide/">
+<link rel="alternate" hreflang="x-default" href="https://zimufix.com/guides/subtitle-edit-beginner/">
+<meta property="og:title" content="Subtitle Edit 入門：調時間、OCR、轉格式">
+<meta property="og:description" content="免費字幕軟件 Subtitle Edit 入門：下載哪個版本、整體調時間、幀率轉換、SUP／IDX 圖形字幕 OCR 轉 SRT、ASS 轉 SRT、批量轉換及修正常見錯誤，附中文字幕疑難排解表。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zimufix.com/guides/subtitle-edit-beginner/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:image" content="https://zimufix.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=29">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Subtitle Edit 入門：調時間、OCR、轉格式", "description": "免費字幕軟件 Subtitle Edit 入門：下載哪個版本、整體調時間、幀率轉換、SUP／IDX 圖形字幕 OCR 轉 SRT、ASS 轉 SRT、批量轉換及修正常見錯誤，附中文字幕疑難排解表。", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "zh-Hant", "mainEntityOfPage": "https://zimufix.com/guides/subtitle-edit-beginner/", "author": {"@type": "Organization", "name": "ZimuFix"}, "publisher": {"@type": "Organization", "name": "ZimuFix"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Subtitle Edit 要收費嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不用。Subtitle Edit 是免費的開源軟件，建議只從官方 GitHub 的 Releases 頁面下載，避免第三方網站附帶其他程式的安裝檔。"}}, {"@type": "Question", "name": "Mac 可以用 Subtitle Edit 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以使用 Subtitle Edit 5。官方說明支援 macOS 12 或以上，並提供 Apple Silicon 版本；Subtitle Edit 4 則以 Windows 為主。"}}, {"@type": "Question", "name": "只想調時間或轉格式，一定要安裝軟件嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。整體調時間、幀率轉換、ASS／VTT 轉 SRT、亂碼修復及簡轉繁，都可以直接用 ZimuFix 的網頁工具完成，檔案只在瀏覽器內處理。圖形字幕的 OCR 則需要 Subtitle Edit 這類軟件。"}}, {"@type": "Question", "name": "OCR 完成後可以不校對嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不建議。中文 OCR 幾乎一定有錯字，例如「己／已」「末／未」。至少要快速看一遍字幕清單，修正明顯錯誤後才儲存。"}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8731061578516772" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">Zimu<span>Fix</span> 字幕工具</a>
+    <nav class="nav"><a href="/">所有工具</a><a href="/guides/">教學</a><a href="/about/">關於</a><a href="/en/" hreflang="en" lang="en">EN</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="content guide g2">
+    <p class="crumbs"><a href="/">首頁</a> › <a href="/guides/">教學</a></p>
+    <section class="hero"><h1>Subtitle Edit 入門：調時間、OCR、轉格式</h1><p class="meta">更新日期：2026-12-08</p></section>
+    <p class="lead">Subtitle Edit 是免費、開源的字幕編輯軟件，可以調整時間軸、把藍光 SUP 及 DVD IDX/SUB 圖形字幕用文字辨識（OCR）轉成 SRT，也可以在數百種字幕格式之間轉換。功能很多，第一次打開難免不知從何入手。本文只講最常用的五件事，每一步都註明選單位置，讓你十分鐘內上手。</p>
+    <div class="cta"><div><strong>OCR 出來是簡體？</strong> 一鍵轉成香港繁體或台灣正體，時間軸保持不變。</div><a class="btn btn-primary" href="/simplified-to-traditional-subtitles/">使用簡體字幕轉繁體</a></div>
+    <!-- 廣告位 1（AdSense 批核後啟用） -->
+    <div class="ad-slot" id="ad-1"></div>
+
+<nav class="g-jump" aria-label="本頁內容"><p class="g-jump-label">本頁內容</p><div class="g-jump-grid"><a class="g-jump-card" href="#s1"><span class="g-jump-title"><span class="g-badge sm">A</span>下載哪個版本、認識主畫面</span></a><a class="g-jump-card" href="#s2"><span class="g-jump-title"><span class="g-badge sm">B</span>調時間：整體偏移及幀率轉換</span></a><a class="g-jump-card" href="#s3"><span class="g-jump-title"><span class="g-badge sm">C</span>OCR：SUP、IDX 轉 SRT</span></a><a class="g-jump-card" href="#s4"><span class="g-jump-title"><span class="g-badge sm">D</span>轉格式及批量轉換</span></a><a class="g-jump-card" href="#s5"><span class="g-jump-title"><span class="g-badge sm">E</span>修正常見錯誤及儲存</span></a><a class="g-jump-card" href="#s6"><span class="g-jump-title"><span class="g-badge sm">F</span>中文字幕疑難排解表</span></a></div></nav>
+<section class="g-card" id="s1">
+<div class="g-head"><span class="g-badge">A</span><h2>下載哪個版本、認識主畫面</h2></div>
+<div class="g-body"><p>目前有兩個系列，按電腦選擇：</p><table><tr><th>版本</th><th>適用系統</th><th>適合誰</th></tr><tr><td>Subtitle Edit 5</td><td>Windows 10（22H2）或以上、macOS 12 或以上、Linux</td><td>新電腦、Mac 及 Linux 用戶；介面經過重新設計</td></tr><tr><td>Subtitle Edit 4</td><td>Windows</td><td>舊版 Windows（例如 Windows 7、8）或較慢的電腦；網上大部分舊教學以此為準</td></tr></table><p>請到官方 GitHub 的 Releases 頁面下載，不要用來歷不明的打包版本。兩個系列都有免安裝的 Portable 版，可以並存試用。介面語言可在 Options（選項）選單內更改。</p><p>打開後，主畫面主要有三部分：</p><ul><li><strong>字幕清單</strong>：每行一句，顯示編號、開始時間、結束時間、時長及文字。可以一次選取多行。</li><li><strong>文字編輯框</strong>：修改目前選中那一句的文字及時間。</li><li><strong>影片及波形</strong>：用 Video 選單開啟影片後，可以邊看邊改，並按聲音波形對齊對白。第一次使用時，軟件可能提示下載播放所需的元件；Linux 版需要自行安裝 mpv 及 ffmpeg。</li></ul><p>開啟字幕只要用 File → Open，或直接把檔案拖進視窗。</p><figure class="g-fig"><img src="/assets/img/guides/se-flow-zh.webp" width="1400" height="746" alt="Subtitle Edit 常用功能對照：整體快慢用 Adjust all times；越來越不同步用 Change frame rate；SUP、IDX 用 OCR；其他格式轉 SRT；時間重疊等用 Fix common errors。" loading="lazy" decoding="async"><figcaption>遇到甚麼問題，用哪個選單。選單名稱以英文介面為準，不同版本位置略有不同。</figcaption></figure></div>
+</section>
+<section class="g-card" id="s2">
+<div class="g-head"><span class="g-badge">B</span><h2>調時間：整體偏移及幀率轉換</h2></div>
+<div class="g-body"><p>先看片頭及片尾各一句對白，判斷屬於哪一種不同步，再選對應功能。同步選單在 Subtitle Edit 4 叫 Synchronization，在 Subtitle Edit 5 叫 Sync。</p><ol><li><strong>每句都快或慢同樣秒數</strong>：選 Sync → Adjust all times（整體調整時間）。輸入要移動的時間，選擇提前或延後。只想調整後半部分的話，先在字幕清單選取那幾行，再套用到選取的行。</li><li><strong>開頭準，後面越來越早或越來越遲</strong>：多數是幀率不同。選 Sync → Change frame rate（更改幀率），分別選擇字幕原本的幀率及影片的幀率，例如 23.976 → 25。對照表見<a href="/guides/subtitle-frame-rate-conversion/">字幕幀率轉換教學</a>。</li><li><strong>不知道幀率，或比例不是常見數字</strong>：用 Sync → Visual sync（視覺同步）。在影片中把片頭一句及片尾一句分別對準聲音，按同步，軟件會自動計算整份字幕的比例。</li><li><strong>有幾個不同的偏移點</strong>（例如中途刪了廣告）：用 Sync → Point sync，以兩個或以上的時間點同步，可以手動輸入時間碼。</li></ol><p>調整後，播放片尾附近的對白確認一次，再另存新檔，保留原檔以防出錯。只需要整體加減秒數或常用幀率轉換的話，<a href="/subtitle-time-shift/">字幕時間軸調整</a>網頁工具不用安裝就能完成，亦可一次處理整季字幕。</p></div>
+</section>
+<section class="g-card" id="s3">
+<div class="g-head"><span class="g-badge">C</span><h2>OCR：SUP、IDX 轉 SRT</h2></div>
+<div class="g-body"><p>藍光的 SUP（PGS）及 DVD 的 IDX/SUB 字幕是一張張圖片，要用文字辨識（OCR）才能變成可編輯的 SRT。基本流程如下：</p><ol><li>用 File → Open 選擇 <code>.sup</code>，或 <code>.idx</code>（同名的 <code>.sub</code> 必須放在同一資料夾）。OCR 視窗會自動開啟。File 選單內亦有專門匯入圖形字幕作 OCR 的項目，名稱因版本略有不同。</li><li>選擇 OCR 引擎。可選項目視乎版本，Subtitle Edit 5 的說明列出 Tesseract、nOCR、Binary OCR、PaddleOCR，以及需要連網的 Google Lens 等。中文字幕一般用 Tesseract 加中文語言包，或在本機執行、由百度開發的 PaddleOCR；第一次使用時可能要先下載語言資料或模型。</li><li>選擇語言（繁體或簡體中文），按 Start OCR。</li><li>完成後逐句檢查，按 OK 把文字匯入主畫面，再另存為 SRT。</li></ol><figure class="g-fig"><img src="/assets/img/guides/sup-1.webp" width="1280" height="800" alt="Subtitle Edit 的 Blu-ray SUP 匯入及 OCR 視窗：左上選擇 OCR 引擎，右上顯示目前的字幕圖片，下方是辨識結果清單。" loading="lazy" decoding="async"><figcaption>Subtitle Edit 的 SUP 匯入及 OCR 視窗（舊版介面，以英文示範字幕為例）。新版排位不同，但同樣是左邊設定、右邊看圖。</figcaption></figure><p>中文 OCR 一定會有錯字，例如「己／已」「末／未」。原字幕是簡體的話，先以簡體辨識，完成後再用<a href="/simplified-to-traditional-subtitles/">簡體字幕轉繁體</a>轉換，通常比直接辨識繁體更準確。更詳細的設定及提高準確度的方法，見<a href="/guides/sup-idx-to-srt/">SUP、IDX 轉 SRT 教學</a>；字幕仍在 MKV 影片內的話，先看<a href="/guides/extract-mkv-subtitles/">MKV 抽出字幕教學</a>。</p><figure class="g-fig"><img src="/assets/img/guides/tool-s2t-zh.webp" width="1304" height="1612" alt="把 OCR 得到的簡體 SRT 放入簡體字幕轉繁體工具，選擇香港繁體後，左右對照顯示轉換前後的對白。" loading="lazy" decoding="async"><figcaption>OCR 得到的簡體 SRT，轉成香港繁體後左右對照，確認無誤再下載。</figcaption></figure></div>
+</section>
+<section class="g-card" id="s4">
+<div class="g-head"><span class="g-badge">D</span><h2>轉格式及批量轉換</h2></div>
+<div class="g-body"><p><strong>單一檔案</strong>：開啟字幕後，在格式選單選擇 SubRip (.srt)，再另存新檔。Subtitle Edit 4 的格式及編碼選單位於主畫面工具列；其他版本位置略有不同，另存新檔時亦可選擇格式。</p><p><strong>ASS 轉 SRT 要留意</strong>：SRT 只支援粗體、斜體等基本標記，ASS 的顏色、字型、位置及特效多數會在轉換時失去。想在電視或手機播放，轉成 SRT 最穩妥；想保留特效，就繼續用 ASS，並確保播放器支援。格式之間的分別見<a href="/guides/srt-ass-vtt-difference/">SRT、ASS、VTT 有甚麼分別</a>。只是轉一兩個檔案的話，<a href="/ass-to-srt/">ASS 轉 SRT</a>及<a href="/vtt-to-srt/">VTT 轉 SRT</a>網頁工具更快。</p><p><strong>整季字幕一次轉換</strong>：選 Tools → Batch convert（批量轉換）：</p><ol><li>把字幕檔拖入清單，或按 Add 加入。</li><li>選擇輸出格式及編碼（建議 UTF-8）。</li><li>需要的話加入轉換功能，例如 Fix common errors、時間偏移、更改速度／幀率等，可以多項同時使用。</li><li>選擇輸出資料夾，按 Convert。</li></ol></div>
+</section>
+<section class="g-card" id="s5">
+<div class="g-head"><span class="g-badge">E</span><h2>修正常見錯誤及儲存</h2></div>
+<div class="g-body"><p>網上下載或 OCR 得到的字幕，經常有時間重疊、空白行、顯示時間太短等小問題。選 Tools → Fix common errors（修正常見錯誤）：</p><ol><li>選擇字幕語言，以套用該語言的規則。</li><li>剔選要檢查的項目，例如修正重疊的顯示時間、修正過短的顯示時間、移除空白行、合併可以合併的短行。</li><li>按 Next 查看建議修改，逐項確認或取消。</li><li>按 Apply selected fixes 套用。</li></ol><p><strong>儲存時選對編碼</strong>：中文字幕請存成 UTF-8。Subtitle Edit 的說明建議 SRT 用不帶 BOM 的 UTF-8；如果字幕要在舊款電視或播放器上播放，帶 BOM 的 UTF-8 通常較易被正確辨認。千萬不要存成 ANSI，否則中文會變亂碼。編碼的分別見<a href="/guides/subtitle-encoding-utf8/">字幕編碼教學</a>。</p></div>
+</section>
+<section class="g-card" id="s6">
+<div class="g-head"><span class="g-badge">F</span><h2>中文字幕疑難排解表</h2></div>
+<div class="g-body"><table><tr><th>看到的情況</th><th>可能原因</th><th>怎樣處理</th></tr><tr><td>開啟 SRT 後中文變成亂碼</td><td>原檔是 Big5 或 GBK 等舊編碼，被當成另一種編碼讀取</td><td>先用<a href="/fix-garbled-subtitles/">字幕亂碼修復</a>轉成 UTF-8，再用 Subtitle Edit 開啟</td></tr><tr><td>字幕清單內中文顯示為方格</td><td>介面字型不支援中文</td><td>在設定內把字幕清單及文字框的字型改成中文字型，位置因版本而異</td></tr><tr><td>開了影片但沒有畫面或波形</td><td>缺少播放元件（mpv、ffmpeg 等）</td><td>按軟件提示下載；Linux 需自行安裝 mpv 及 ffmpeg</td></tr><tr><td>OCR 錯字很多</td><td>引擎或語言選錯，或圖片解析度低</td><td>改用 Tesseract 中文語言包或 PaddleOCR；簡體字幕先以簡體辨識再轉繁體</td></tr><tr><td>整體調整後，只有前半段準</td><td>其實是幀率不同，不是固定時間差</td><td>改用 Change frame rate 或 Visual sync</td></tr><tr><td>ASS 轉 SRT 後顏色、位置不見了</td><td>SRT 不支援這些樣式</td><td>屬正常情況；需要保留就繼續用 ASS</td></tr><tr><td>存檔後在電視上變亂碼</td><td>存成了 ANSI 或其他非 UTF-8 編碼</td><td>重新另存為 UTF-8（帶 BOM），見<a href="/guides/tv-subtitles-garbled/">電視字幕亂碼教學</a></td></tr></table></div>
+</section>
+<section class="g-card" id="faq">
+<div class="g-head"><span class="g-badge">?</span><h2>常見問題</h2></div>
+<div class="g-body"><details><summary>Subtitle Edit 要收費嗎？</summary><p>不用。Subtitle Edit 是免費的開源軟件，建議只從官方 GitHub 的 Releases 頁面下載，避免第三方網站附帶其他程式的安裝檔。</p></details><details><summary>Mac 可以用 Subtitle Edit 嗎？</summary><p>可以使用 Subtitle Edit 5。官方說明支援 macOS 12 或以上，並提供 Apple Silicon 版本；Subtitle Edit 4 則以 Windows 為主。</p></details><details><summary>只想調時間或轉格式，一定要安裝軟件嗎？</summary><p>不一定。整體調時間、幀率轉換、ASS／VTT 轉 SRT、亂碼修復及簡轉繁，都可以直接用 ZimuFix 的網頁工具完成，檔案只在瀏覽器內處理。圖形字幕的 OCR 則需要 Subtitle Edit 這類軟件。</p></details><details><summary>OCR 完成後可以不校對嗎？</summary><p>不建議。中文 OCR 幾乎一定有錯字，例如「己／已」「末／未」。至少要快速看一遍字幕清單，修正明顯錯誤後才儲存。</p></details></div>
+</section>
+    <div class="ad-slot" id="ad-2"></div>
+    <div class="cta"><div><strong>OCR 出來是簡體？</strong> 一鍵轉成香港繁體或台灣正體，時間軸保持不變。</div><a class="btn btn-primary" href="/simplified-to-traditional-subtitles/">使用簡體字幕轉繁體</a></div>
+    <h2>延伸閱讀</h2>
+    <div class="g-pills"><a class="g-pill" href="/guides/sup-idx-to-srt/">SUP、IDX 轉 SRT：圖形字幕 OCR 教學</a><a class="g-pill" href="/guides/subtitle-frame-rate-conversion/">字幕幀率轉換教學</a><a class="g-pill" href="/guides/srt-ass-vtt-difference/">SRT、ASS、VTT 有甚麼分別？</a><a class="g-pill" href="/guides/subtitle-encoding-utf8/">字幕編碼 UTF-8、BOM、Big5 一文看懂</a></div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="/">首頁</a><a href="/guides/">教學</a><a href="/about/">關於</a><a href="/privacy/">私隱政策</a><a href="/advertise/">廣告合作</a>
+    <p>© ZimuFix 字幕工具。所有檔案均在瀏覽器內處理。</p>
+  </div>
+</footer>
+</body>
+</html>
