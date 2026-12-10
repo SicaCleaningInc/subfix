@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASS 轉 SRT 會失去什麼？保留顏色及位置的方法｜ZimuFix</title>
+<meta name="description" content="ASS 轉 SRT 後，字型、顏色、位置、卡拉 OK 及動態特效會消失。一表看懂保留及失去的內容，教你用 {\an8}、font 標籤補回位置及顏色，或燒入影片完整保留。">
+<link rel="canonical" href="https://zimufix.com/guides/ass-to-srt-what-you-lose/">
+<link rel="alternate" hreflang="zh-Hant" href="https://zimufix.com/guides/ass-to-srt-what-you-lose/">
+<link rel="alternate" hreflang="en" href="https://zimufix.com/en/guides/ass-to-srt-what-you-lose/">
+<link rel="alternate" hreflang="x-default" href="https://zimufix.com/guides/ass-to-srt-what-you-lose/">
+<meta property="og:title" content="ASS 轉 SRT 會失去什麼？保留顏色及位置的方法">
+<meta property="og:description" content="ASS 轉 SRT 後，字型、顏色、位置、卡拉 OK 及動態特效會消失。一表看懂保留及失去的內容，教你用 {\an8}、font 標籤補回位置及顏色，或燒入影片完整保留。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zimufix.com/guides/ass-to-srt-what-you-lose/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:image" content="https://zimufix.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=29">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "ASS 轉 SRT 會失去什麼？保留顏色及位置的方法", "description": "ASS 轉 SRT 後，字型、顏色、位置、卡拉 OK 及動態特效會消失。一表看懂保留及失去的內容，教你用 {\\an8}、font 標籤補回位置及顏色，或燒入影片完整保留。", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "zh-Hant", "mainEntityOfPage": "https://zimufix.com/guides/ass-to-srt-what-you-lose/", "author": {"@type": "Organization", "name": "ZimuFix"}, "publisher": {"@type": "Organization", "name": "ZimuFix"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ASS 轉 SRT 後，對白文字或時間會改變嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。對白文字及每句的開始、結束時間都會保留，ASS 的時間精確到百分之一秒，轉成 SRT 的毫秒後數值不變。改變的只是樣式及特效。"}}, {"@type": "Question", "name": "電視可以直接播放 ASS 字幕嗎？", "acceptedAnswer": {"@type": "Answer", "text": "視乎型號。部分電視及機頂盒能讀取 ASS，但常常忽略字型、位置等特效，甚至完全不顯示。想在電視上穩定顯示，轉成 SRT 最穩妥；想保留特效，就把字幕燒入影片。"}}, {"@type": "Question", "name": "轉換後可以再把 SRT 變回原本的 ASS 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。SRT 沒有記錄原本的樣式及特效，再轉回 ASS 只會得到一個預設樣式。請保留原本的 ASS 檔作備份。"}}, {"@type": "Question", "name": "雙語 ASS 轉成 SRT 後，中英文分開兩句顯示正常嗎？", "acceptedAnswer": {"@type": "Answer", "text": "正常。雙語 ASS 通常用兩種樣式分別顯示中文及英文，轉成 SRT 後會變成時間相同的兩句。大部分播放器會疊在一起顯示，部分電視可能只顯示其中一句。"}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8731061578516772" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">Zimu<span>Fix</span> 字幕工具</a>
+    <nav class="nav"><a href="/">所有工具</a><a href="/guides/">教學</a><a href="/about/">關於</a><a href="/en/" hreflang="en" lang="en">EN</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="content guide g2">
+    <p class="crumbs"><a href="/">首頁</a> › <a href="/guides/">教學</a></p>
+    <section class="hero"><h1>ASS 轉 SRT 會失去什麼？保留顏色及位置的方法</h1><p class="meta">更新日期：2026-12-10</p></section>
+    <p class="lead">動畫字幕組的 ASS 字幕在電腦上有漂亮的字型、顏色和特效，但電視、手機或剪片軟件往往只認 SRT。轉換之前，最好先知道哪些內容會保留、哪些會消失，以及想保留頂部位置或顏色時有什麼補救方法。</p>
+    <div class="cta"><div><strong>想直接轉換？</strong> ASS 轉 SRT 工具自動移除特效標籤、繪圖及註解，保留對白及時間，檔案不會上傳。</div><a class="btn btn-primary" href="/ass-to-srt/">使用 ASS 轉 SRT</a></div>
+    <!-- 廣告位 1（AdSense 批核後啟用） -->
+    <div class="ad-slot" id="ad-1"></div>
+
+<nav class="g-jump" aria-label="本頁內容"><p class="g-jump-label">本頁內容</p><div class="g-jump-grid"><a class="g-jump-card" href="#s1"><span class="g-jump-title"><span class="g-badge sm">A</span>一表看懂：保留、失去、可以補回</span></a><a class="g-jump-card" href="#s2"><span class="g-jump-title"><span class="g-badge sm">B</span>逐項說明：轉換後會消失的效果</span></a><a class="g-jump-card" href="#s3"><span class="g-jump-title"><span class="g-badge sm">C</span>SRT 仍然可以寫的格式</span></a><a class="g-jump-card" href="#s4"><span class="g-jump-title"><span class="g-badge sm">D</span>想保留顏色及位置：四個方法</span></a><a class="g-jump-card" href="#s5"><span class="g-jump-title"><span class="g-badge sm">E</span>用 ZimuFix 轉換的步驟</span></a><a class="g-jump-card" href="#s6"><span class="g-jump-title"><span class="g-badge sm">F</span>轉換後常見問題排查</span></a></div></nav>
+<section class="g-card" id="s1">
+<div class="g-head"><span class="g-badge">A</span><h2>一表看懂：保留、失去、可以補回</h2></div>
+<div class="g-body"><p>ASS 檔除了對白和時間，還有一個 <code>[V4+ Styles]</code> 樣式表，以及寫在大括號 <code>{ }</code> 內的特效標籤。SRT 只記錄序號、時間和文字，所以轉換時大部分「外觀」資料都放不進去。</p><table><tr><th>ASS 內容</th><th>轉成 SRT 後</th><th>補救方法</th></tr><tr><td>對白文字、開始及結束時間</td><td>保留</td><td>—</td></tr><tr><td>換行 <code>\N</code></td><td>保留，變成正常換行</td><td>—</td></tr><tr><td>字型、字號、描邊、陰影</td><td>消失，改用播放器預設字型</td><td>只能在播放器設定字型及大小</td></tr><tr><td>顏色</td><td>消失</td><td>手動加 <code>&lt;font color&gt;</code>，部分播放器支援</td></tr><tr><td>頂部或指定位置（<code>\an8</code>、<code>\pos</code>）</td><td>消失，全部顯示在底部</td><td>手動加 <code>{\an8}</code>，部分播放器支援</td></tr><tr><td>斜體、粗體</td><td>視乎轉換工具，ZimuFix 會移除</td><td>手動加 <code>&lt;i&gt;</code>、<code>&lt;b&gt;</code></td></tr><tr><td>淡入淡出、移動、旋轉、卡拉 OK</td><td>消失</td><td>只能燒入影片</td></tr><tr><td>繪圖（遮罩、圖形）及註解行</td><td>略過</td><td>—</td></tr></table><figure class="g-fig"><img src="/assets/img/guides/ass-srt-compare-zh.webp" width="1400" height="684" alt="ASS 轉 SRT 前後對比：頂部畫面文字、卡拉 OK 歌詞及對白，在 SRT 中全部變成底部白字。" loading="lazy" decoding="async"><figcaption>同一刻有三句字幕：ASS 分別放在頂部、左上及底部；轉成 SRT 後全部擠在底部，以預設白字顯示（示意圖）。</figcaption></figure></div>
+</section>
+<section class="g-card" id="s2">
+<div class="g-head"><span class="g-badge">B</span><h2>逐項說明：轉換後會消失的效果</h2></div>
+<div class="g-body"><ul><li><strong>字型及字號：</strong>ASS 樣式表指定的字型（例如方正準圓、華康少女）不會帶到 SRT。播放器會用自己的預設字型顯示，所以看起來會較普通，字號亦可能偏大或偏小。</li><li><strong>顏色、描邊及陰影：</strong>ASS 可以為每種樣式設定主色、描邊色及陰影。SRT 沒有樣式表，預設通常是白字加黑邊或黑底，由播放器決定。</li><li><strong>位置：</strong><code>{\an8}</code> 把字幕放在頂部中間，<code>{\pos(x,y)}</code> 放在指定座標。字幕組常用這些標籤翻譯畫面上的招牌、標題或手機訊息。轉成 SRT 後，這些「畫面文字」會和對白一起擠在底部。</li><li><strong>動態效果：</strong><code>\fad</code> 淡入淡出、<code>\move</code> 移動、<code>\t</code> 漸變、<code>\frz</code> 旋轉等全部無法在 SRT 表達。</li><li><strong>卡拉 OK：</strong><code>\k</code> 標籤控制歌詞逐字變色，轉換後只剩整句歌詞。</li><li><strong>多層同時顯示：</strong>ASS 可以同一時間在不同位置顯示多句。SRT 會把它們變成時間重疊的多句，大部分播放器會疊在底部，部分電視只顯示其中一句。</li><li><strong>繪圖及註解：</strong><code>{\p1}</code> 開頭的是向量圖形（例如遮罩、方框），不是對白；<code>Comment:</code> 開頭的是字幕組的備註。兩者都不應出現在 SRT，ZimuFix 會略過。</li></ul></div>
+</section>
+<section class="g-card" id="s3">
+<div class="g-head"><span class="g-badge">C</span><h2>SRT 仍然可以寫的格式</h2></div>
+<div class="g-body"><p>SRT 並非完全沒有格式。一般認為 SRT 可以使用以下幾種標籤，但它們不是正式標準，<strong>支援程度因播放器而異</strong>：</p><table><tr><th>寫法</th><th>效果</th><th>備註</th></tr><tr><td><code>&lt;i&gt;…&lt;/i&gt;</code></td><td>斜體</td><td>支援最普遍</td></tr><tr><td><code>&lt;b&gt;…&lt;/b&gt;</code>、<code>&lt;u&gt;…&lt;/u&gt;</code></td><td>粗體、底線</td><td>多數電腦播放器支援</td></tr><tr><td><code>&lt;font color="#FFFF00"&gt;…&lt;/font&gt;</code></td><td>文字顏色</td><td>不少電腦播放器支援，電視及網上平台多數忽略</td></tr><tr><td><code>{\an8}</code></td><td>放在畫面頂部</td><td>借用 ASS 寫法，支援最參差</td></tr></table><p>以 <code>{\an8}</code> 為例：Kodi 20 起支援 SRT 內的位置標籤（Kodi 18、19 會忽略）；Infuse 在 7.5.3 版加入支援；而 Plex 等平台的部分客戶端則有用戶反映會忽略。不支援的播放器可能直接把 <code>{\an8}</code> 這幾個字顯示出來，所以加標籤前最好先用你的電視或 App 測試一兩句。</p><figure class="g-fig"><img src="/assets/img/guides/ass-srt-tags-zh.webp" width="1400" height="639" alt="ASS 的 \an 位置按數字鍵盤排列，8 為頂部中間；ASS 顏色 &amp;H藍綠紅 倒轉次序就是 SRT 的 #紅綠藍。" loading="lazy" decoding="async"><figcaption>\an 位置按數字鍵盤排列：8 是頂部中間，2 是底部中間（預設）。ASS 顏色把藍、綠、紅倒轉，就是 SRT 的色碼。</figcaption></figure></div>
+</section>
+<section class="g-card" id="s4">
+<div class="g-head"><span class="g-badge">D</span><h2>想保留顏色及位置：四個方法</h2></div>
+<div class="g-body"><p><strong>方法一：不轉換，改用支援 ASS 的播放器。</strong>在電腦上用 VLC、PotPlayer、mpv 或 Kodi 播放，可以直接顯示完整特效。如果 ASS 指定的字型沒有安裝，播放器會改用其他字型；不少字幕組發佈的 MKV 已內嵌字型，外掛 ASS 則需要自行安裝字幕組提供的字型。</p><p><strong>方法二：轉成 SRT 後，手動補回重要的標籤。</strong>不必補回全部效果，只處理影響理解的部分，例如招牌翻譯放到頂部、歌詞用另一種顏色：</p><ol><li>用 <a href="/ass-to-srt/">ASS 轉 SRT</a> 轉換，下載 SRT。</li><li>用記事本或 Subtitle Edit 打開，找出原本在頂部的句子（通常是招牌、標題）。</li><li>在句子前面加上 <code>{\an8}</code>；想加顏色，就用 <code>&lt;font color="#FFFF00"&gt;</code> 和 <code>&lt;/font&gt;</code> 包住文字。</li><li>ASS 的顏色寫成 <code>&amp;H00BBGGRR</code>（藍、綠、紅），SRT 用 <code>#RRGGBB</code>（紅、綠、藍）。例如 ASS 的 <code>&amp;H0000FFFF</code> 是黃色，SRT 寫成 <code>#FFFF00</code>。</li><li>儲存為 UTF-8，在要用的裝置上測試。</li></ol><p><strong>方法三：燒入影片（硬字幕），完整保留。</strong>如果一定要在不支援 ASS 的電視或手機上看到特效，把字幕燒入畫面是唯一可靠的做法。HandBrake 可以在「字幕」（Subtitles）分頁加入 ASS 檔並選擇燒入；HandBrake 的說明文件指燒入 SSA／ASS 時會保留字型、顏色等樣式，但舊版說明亦提到淡入淡出、卡拉 OK 等動態效果未必完整支援，不同版本情況略有不同。用 ffmpeg 的話，可以用 <code>ass</code> 濾鏡，例如 <code>ffmpeg -i 影片.mkv -vf "ass=字幕.ass" 輸出.mp4</code>。詳細步驟見<a href="/guides/burn-subtitles-into-video/">字幕燒入影片教學</a>。</p><p><strong>方法四：同時保留兩個版本。</strong>把原本的 ASS 和轉換後的 SRT 都放在影片旁邊，電腦播放時選 ASS，電視播放時選 SRT。檔名規則可參考<a href="/guides/subtitle-file-naming/">字幕檔名命名規則</a>。</p></div>
+</section>
+<section class="g-card" id="s5">
+<div class="g-head"><span class="g-badge">E</span><h2>用 ZimuFix 轉換的步驟</h2></div>
+<div class="g-body"><ol><li>打開 <a href="/ass-to-srt/">ASS 轉 SRT</a>，把 .ass 或 .ssa 檔拖放到方框內，可以一次選擇整季。沒有檔案的話，可以先按「試用範例」看看效果。</li><li>「略過繪圖指令」建議保持剔選，避免遮罩、圖形變成一堆奇怪的文字。</li><li>檢查預覽：所有大括號標籤已移除，<code>\N</code> 已變成換行，句子已按時間重新排序及編號。</li><li>按「下載 SRT」。檔名保留原本名稱，只改副檔名，方便播放器自動配對影片。</li></ol><p>工具會自動偵測 GBK、Big5 等舊編碼，輸出 UTF-8，所以舊字幕組的 ASS 亦不會因轉換而變亂碼。需要轉繁體，可以再用<a href="/simplified-to-traditional-subtitles/">簡體字幕轉繁體</a>；該工具也能直接處理 ASS 並保留特效。</p><figure class="g-fig"><img src="/assets/img/guides/tool-ass-zh.webp" width="1248" height="1221" alt="ASS 轉 SRT：移除樣式及特效標籤，保留對白及時間軸。" loading="lazy" decoding="async"><figcaption>使用「試用範例」：<code>{\b1}</code> 等標籤已移除，<code>\N</code> 變成換行，共 3 句。</figcaption></figure></div>
+</section>
+<section class="g-card" id="s6">
+<div class="g-head"><span class="g-badge">F</span><h2>轉換後常見問題排查</h2></div>
+<div class="g-body"><table><tr><th>看到的情況</th><th>可能原因</th><th>怎樣處理</th></tr><tr><td>對白和招牌翻譯擠在底部，同時出現兩三句</td><td>ASS 原本把畫面文字放在頂部或其他位置</td><td>在畫面文字前加 <code>{\an8}</code>；不需要的話，可刪除這些句子</td></tr><tr><td>字幕顯示 <code>{\an8}</code> 或 <code>&lt;font&gt;</code> 等代碼</td><td>播放器不支援 SRT 標籤</td><td>移除這些標籤，或改用支援的播放器</td></tr><tr><td>同一句歌詞重複出現很多次，或一個字一個字出現</td><td>卡拉 OK 特效由模板產生，一句歌詞被拆成很多行</td><td>刪除歌詞部分的重複行，或只保留原本的歌詞句子</td></tr><tr><td>句數比 ASS 的行數少</td><td>註解、繪圖及空白行已略過</td><td>屬正常；對照影片檢查是否漏了對白</td></tr><tr><td>雙語字幕只顯示中文或英文</td><td>雙語 ASS 用兩種樣式，轉換後變成時間相同的兩句，部分電視只顯示一句</td><td>用 Subtitle Edit 等工具把同時間的兩句合併成一句</td></tr><tr><td>中文變成亂碼或方格</td><td>原檔是舊編碼，或裝置缺少中文字型</td><td>見<a href="/guides/subtitle-encoding-utf8/">字幕編碼教學</a>及<a href="/guides/subtitle-boxes-squares/">字幕變方格</a></td></tr><tr><td>轉換後時間對不上</td><td>ASS 本身配合另一個影片版本</td><td>見<a href="/guides/subtitle-out-of-sync/">字幕不同步</a>或<a href="/guides/subtitle-frame-rate-conversion/">字幕幀率轉換</a></td></tr></table></div>
+</section>
+<section class="g-card" id="faq">
+<div class="g-head"><span class="g-badge">?</span><h2>常見問題</h2></div>
+<div class="g-body"><details><summary>ASS 轉 SRT 後，對白文字或時間會改變嗎？</summary><p>不會。對白文字及每句的開始、結束時間都會保留，ASS 的時間精確到百分之一秒，轉成 SRT 的毫秒後數值不變。改變的只是樣式及特效。</p></details><details><summary>電視可以直接播放 ASS 字幕嗎？</summary><p>視乎型號。部分電視及機頂盒能讀取 ASS，但常常忽略字型、位置等特效，甚至完全不顯示。想在電視上穩定顯示，轉成 SRT 最穩妥；想保留特效，就把字幕燒入影片。</p></details><details><summary>轉換後可以再把 SRT 變回原本的 ASS 嗎？</summary><p>不可以。SRT 沒有記錄原本的樣式及特效，再轉回 ASS 只會得到一個預設樣式。請保留原本的 ASS 檔作備份。</p></details><details><summary>雙語 ASS 轉成 SRT 後，中英文分開兩句顯示正常嗎？</summary><p>正常。雙語 ASS 通常用兩種樣式分別顯示中文及英文，轉成 SRT 後會變成時間相同的兩句。大部分播放器會疊在一起顯示，部分電視可能只顯示其中一句。</p></details></div>
+</section>
+    <div class="ad-slot" id="ad-2"></div>
+    <div class="cta"><div><strong>想直接轉換？</strong> ASS 轉 SRT 工具自動移除特效標籤、繪圖及註解，保留對白及時間，檔案不會上傳。</div><a class="btn btn-primary" href="/ass-to-srt/">使用 ASS 轉 SRT</a></div>
+    <h2>延伸閱讀</h2>
+    <div class="g-pills"><a class="g-pill" href="/guides/srt-ass-vtt-difference/">SRT、ASS、VTT 字幕格式有什麼分別？</a><a class="g-pill" href="/guides/burn-subtitles-into-video/">字幕燒入影片（硬字幕）教學</a><a class="g-pill" href="/guides/subtitle-edit-beginner/">Subtitle Edit 入門</a><a class="g-pill" href="/guides/tv-subtitles-garbled/">電視字幕亂碼或不顯示</a></div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="/">首頁</a><a href="/guides/">教學</a><a href="/about/">關於</a><a href="/privacy/">私隱政策</a><a href="/advertise/">廣告合作</a>
+    <p>© ZimuFix 字幕工具。所有檔案均在瀏覽器內處理。</p>
+  </div>
+</footer>
+</body>
+</html>
